@@ -1,0 +1,19 @@
+body {
+    text-align: center;
+    margin: 0;
+}
+
+main {
+    padding-block: 10px;
+    margin-inline: auto;
+    border: 1px solid black;
+    width: 800px;
+    background-color: #fab935;
+    margin-block: 10px;
+}
+
+button {
+    padding-block: 15px;
+    padding-inline: 10px;
+    font-size: x-large;
+}
