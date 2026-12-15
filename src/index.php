@@ -1,17 +1,32 @@
 <?php
 declare(strict_types=1);
 
+mb_internal_encoding('UTF-8');
+
 require __DIR__ . "/vendor/autoload.php";
 
-use PhpMqtt\Client\ConnectionSettings;
-use PhpMqtt\Client\MqttClient;
+$error = false;
 
-mb_internal_encoding('UTF-8');
+if($_SERVER["REQUEST_METHOD"] === "POST") {
+    $action = $_POST["button_pushed"] ?? null;
+
+    if(!$action) {
+        $error = "The action is not registered. Ce dracu ai facut? (asta e o eroare)";
+    }
+
+    if($action != "open/close") {
+        $error = "The action is not valid.";
+    }
+
+    shell_exec("php test-publisher.php");
+    header("Location: index.php");
+}
 ?>
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" href="assets/img/garage-svgrepo-com.svg">
     <title>Garagescu</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -19,54 +34,34 @@ mb_internal_encoding('UTF-8');
     <h1>Garagescu</h1>
     <span> - deschide/inchidere prin RabbitMQ cu protocol MQTT - </span>
 
-    <?php
-        function subscriberTest($topic, $message, $retained, $matchedWildcard) {
-            echo sprintf("Received message on topic [%s]: %s\n", $topic, $message);
-        }
-
-        $server = "qfcf7c1f.aka.eu-central-1.emqxsl.com";
-        $port = 8883;
-        $clientId = "client-test-" . bin2hex(random_bytes(4));
-
-        $mqtt = new MqttClient($server, $port, $clientId);
-        $mqtt->connect((new ConnectionSettings())
-            ->setUsername("thepdi")
-            ->setPassword("30Ianpdi!2009@")
-            ->setUseTls(true)
-            ->setKeepAliveInterval(60), true);
-
-        $mqtt->subscribe("php-mqtt/client/test", "subscriberTest", 0);
-        $mqtt->loop(true);
-        $mqtt->disconnect();
-    ?>
-
     <main>
-        <div class="container">
+        <section class="container">
             <h1>Garaju de jos</h1>
 
-            <div>
-                <button id="deschideJos">Deschide</button>
-                <button id="inchideJos">Inchide</button>
-            </div>
-        </div>
+            <?php
+                if($error) {
+                    echo <<<EOL
+                        <div class="error">$error</div>
+                    EOL;
+                }
+            ?>
+
+            <form method="POST" aria-disabled="true">
+                <button type="submit" name="button_pushed" value="open/close" id="open/close">Deschide/Inchide</button>
+            </form>
+        </section>
+        <section>
+            <h1>Garaju de sus</h1>
+
+            <i>to be continued</i>
+        </section>
     </main>
 
     <footer>
         pentru orice problema <a href="tel:0752096360">thepdi</a>
     </footer>
 <script>
-    const deshchideJos = document.getElementById("deschideJos");
-    const inchideJos =document.getElementById("inchideJos");
-
-    deshchideJos.addEventListener("click", () => {
-        alert("merge?");
-        /* trimite prin mqtt client ca sa apasat butonu */
-    });
-
-    inchideJos.addEventListener("click", () => {
-        alert("merge?");
-        /* trimite prin mqtt client ca sa apasat butonu */
-    });
+    document.getElementById("open/close").addEventListener("click", () => alert("Ai apasat butonul"));
 </script>
 </body>
 </html>

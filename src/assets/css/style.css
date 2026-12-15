@@ -17,3 +17,12 @@ button {
     padding-inline: 10px;
     font-size: x-large;
 }
+
+.error {
+    font-size: xx-large;
+    background-color: red;
+    color: white;
+    padding-inline: 15px;
+    padding-block: 10px;
+    margin-bottom: 20px;
+}

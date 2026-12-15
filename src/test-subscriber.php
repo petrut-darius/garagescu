@@ -10,19 +10,19 @@ function subscriberTest(string $topic, string $message, bool $retained, array $m
     echo sprintf("Received message on topic [%s]: %s\n", $topic, $message);
 }
 
-$server = 'qfcf7c1f.aka.eu-central-1.emqxsl.com';
-$port = 8883;
+$server = 'rabbitmq';
+$port = 1883;
 $clientId = 'php-subscriber-' . bin2hex(random_bytes(4));
 
 $mqtt = new MqttClient($server, $port, $clientId);
 $mqtt->connect((new ConnectionSettings())
             ->setUsername("thepdi")
             ->setPassword("30Ianpdi!2009@")
-            ->setUseTls(true)
+            ->setUseTls(false)
             ->setKeepAliveInterval(60), true);
 
 $mqtt->subscribe(
-    'php-mqtt/client/test',
+    'thepdi-open/close',
     function (string $topic, string $message, bool $retained, array $matchedWildcards): void {
         subscriberTest($topic, $message, $retained, $matchedWildcards);
     },
