@@ -1,0 +1,18 @@
+{
+    "name": "thepdi/garagescu",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Thepdi\\Garagescu\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Petrut Darius"
+        }
+    ],
+    "require": {
+        "php-mqtt/client": "^2.3",
+        "monolog/monolog": "^3.13"
+    }
+}
