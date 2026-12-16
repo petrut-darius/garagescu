@@ -26,3 +26,12 @@ button {
     padding-block: 10px;
     margin-bottom: 20px;
 }
+
+.success {
+    font-size: xx-large;
+    background-color: green;
+    color: white;
+    padding-inline: 15px;
+    padding-block: 10px;
+    margin-bottom: 20px;
+}
