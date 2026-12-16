@@ -18,17 +18,16 @@ if(empty($_SESSION["auth"])) {
         $name = isset($_POST["name"]) ? trim($_POST["name"]) : null;
         $password = isset($_POST["password"]) ? trim($_POST["password"]) : null;
 
-        if(is_null($name) || is_null($password)) {
+        if($name == "" || $password == "") {
             $error = "You did not send some credentials";
-        }
-
-        if(!in_array($name, ["demo"]) || !in_array($password, ["demo"])) {
+        } else if(!in_array($name, ["demo"]) || !in_array($password, ["demo"])) {
             $error = "Invalid credentials.";
         }
 
         if(!isset($error)) {
             session_regenerate_id(true);
             $_SESSION["auth"] = true;
+            $_SESSION["created_at"] = time();
             header("Location: index.php");
             exit;
         }
@@ -36,8 +35,17 @@ if(empty($_SESSION["auth"])) {
 }
 
 $isAuthenticated = !empty($_SESSION["auth"]);
+$sessionDuration = isset($_SESSION["created_at"]) ? $_SESSION["created_at"] : null;
+
 
 if($isAuthenticated) {
+    if($sessionDuration === null || time() - 3600 > $sessionDuration) {
+        session_unset();
+        session_destroy();
+        header("Location: index.php");
+        exit;
+    }
+
     if($_SERVER["REQUEST_METHOD"] === "POST") {
         $logger = new Logger("garagescu-logger");
         $logger->pushHandler(new StreamHandler( __DIR__ . "/src/logs/garagescu.log", Level::Info));
@@ -58,7 +66,7 @@ if($isAuthenticated) {
         }else{
             $logger->notice("publisher called");
         }
-        
+
         $_SESSION["message"] = "Ai apasat butonul, usa garajului ar trebuii sa isi schimbe pozitia...";
 
         header("Location: index.php");
