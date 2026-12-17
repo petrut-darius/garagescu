@@ -1,0 +1,4 @@
+garagescu.test {
+    tls internal
+    reverse_proxy web:80
+}

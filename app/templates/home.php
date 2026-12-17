@@ -38,7 +38,7 @@
 
 <script>
     document.getElementById("open/close").addEventListener("click", () => {
-        if (!confirm("Sigur vrei sa deschizi sau sa inchizi garaju de jos?")) {
+        if (!confirm("Sigur vrei sa deschizi sau sa deschizi/inchizi garaju de jos?")) {
             event.preventDefault();
         }
     });

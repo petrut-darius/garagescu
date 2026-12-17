@@ -13,8 +13,8 @@
         ?>
 
         <form method="POST">
-            <input type="text" name="name" id="name">
-            <input type="password" name="password" id="password">
+            <input type="text" name="name" id="name" required>
+            <input type="password" name="password" id="password" required>
             <button type="submit">Submit</button>
         </form>
     </div>
